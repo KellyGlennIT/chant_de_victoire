@@ -1,71 +1,73 @@
-# Chants de Victoire
-**A French-language hymnbook built for reading, singing, and remembering.**
+# Chants de Victoire Historique
+**Un recueil de cantiques chrétiens conçu pour lire, chanter et transmettre.**
 
-Chants de Victoire brings the collection of Christian hymns into a mobile reading experience. Instead of relying on a connection to look up lyrics, the app carries its hymn texts with it. You can find a song by title, number, author, theme, or a line of lyrics, read it with historical context, keep favorites close, and follow the words hands-free in a full-screen worship view. It also gives you a place to write, edit, and share your own songs.
+Chants de Victoire Historique met le recueil de cantiques chrétiens à portée de main. Les paroles sont incluses dans l’application : vous pouvez les consulter sans connexion, retrouver un chant par son titre, son numéro, son auteur, son thème ou quelques mots de ses paroles, et découvrir son contexte historique. L’application permet aussi de garder des favoris, de suivre les paroles en plein écran et d’écrire, modifier ou partager ses propres chants.
 
-The project combines the familiar structure of a numbered hymnbook with practical tools for personal devotion and congregational singing. The app interface and hymn texts are in French.
+Le projet reprend la structure familière d’un recueil numéroté et la complète avec des outils pratiques pour la méditation personnelle et le chant en assemblée. L’interface et les paroles de l’application sont en français.
 
----
-
-## Table of contents
-- [The experience](#the-experience)
-- [Hymn data](#hymn-data)
-- [How the project is put together](#how-the-project-is-put-together)
-- [What works offline?](#what-works-offline)
-- [Run the project](#run-the-project)
-- [Platform notes](#platform-notes)
-- [Project structure](#project-structure)
-- [Known limitations and placeholders](#known-limitations-and-placeholders)
-- [Sources and content considerations](#sources-and-content-considerations)
+> **Version 1.0.0 :** pour télécharger l’application, rendez-vous sur le [site officiel Chants de Victoire Historique](https://chantsdevictoirehistoirque.cybernet1819.workers.dev/), puis utilisez son bouton de téléchargement.
 
 ---
 
-## The experience
+## Table des matières
+- [Présentation](#presentation)
+- [Données des cantiques](#donnees-des-cantiques)
+- [Architecture du projet](#architecture-du-projet)
+- [Fonctionnement hors connexion](#fonctionnement-hors-connexion)
+- [Installation et exécution](#installation-et-execution)
+- [Notes propres aux plateformes](#notes-propres-aux-plateformes)
+- [Structure du projet](#structure-du-projet)
+- [Limites connues et éléments à compléter](#limites-connues-et-elements-a-completer)
+- [Sources et droits relatifs au contenu](#sources-et-droits-relatifs-au-contenu)
 
-### Explore the hymnbook
-The **Chants** tab lists the bundled hymnbook: **457 entries** in total — **414 numbered hymns** (numbered `1`–`400`, including 28 lettered variants such as `25a`, `25b`, `31a`, `31b`) and **43 short chorals** labelled `Choral 1`–`Choral 43`.
+---
 
-Search is more than a title filter. Results are ranked by relevance across several fields:
+## Présentation
 
-| Match | Example |
+### Parcourir le recueil
+L’onglet **Chants** présente le recueil fourni avec l’application : **457 entrées** au total, soit **414 cantiques numérotés** (numéros de `1` à `400`, avec 28 variantes alphabétiques telles que `25a`, `25b`, `31a` et `31b`) et **43 chorals courts**, intitulés `Choral 1` à `Choral 43`.
+
+La recherche ne se limite pas aux titres. Les résultats sont classés selon leur pertinence parmi plusieurs champs :
+
+| Correspondance | Exemple |
 | --- | --- |
-| Exact number | `25a` |
-| Number prefix | `25` |
-| Exact or partial title | `victoire` |
-| Whole word in title, then any substring | `grand` |
-| Author | `empaytaz` |
-| Theme | `adoration` |
-| Lyrics (from 2 characters up) | `prosternés` |
+| Numéro exact | `25a` |
+| Préfixe de numéro | `25` |
+| Titre exact ou partiel | `victoire` |
+| Mot entier dans le titre, puis sous-chaîne | `grand` |
+| Auteur | `empaytaz` |
+| Thème | `adoration` |
+| Paroles (à partir de 2 caractères) | `prosternés` |
 
-Search is **accent-insensitive**: typing `benissons` finds `Grand Dieu, nous te bénissons`, and `oe`/`œ` are folded together. Lyrics are bundled with the app and read from an asset file, not fetched when you open a song.
+La recherche **ignore les accents** : en saisissant `benissons`, on trouve « Grand Dieu, nous te bénissons ». Les caractères `oe` et `œ` sont également traités comme équivalents. Les paroles sont intégrées à l’application dans un fichier de ressources ; elles ne sont pas téléchargées à l’ouverture d’un chant.
 
-Opening a hymn takes you to a reader with scrollable lyrics. The **À propos** button (info icon) in the reader's app bar opens a draggable bottom sheet with the supporting details when present: author, year, composer, translator, biblical reference, themes, source, history, and verification note. The sheet opens at 65% of the screen height and can be drag-resized between 30% and 95%, so the lyrics are never fully covered.
+L’ouverture d’un cantique affiche un lecteur avec des paroles défilantes. Le bouton **À propos** (icône d’information) dans la barre supérieure ouvre un panneau inférieur redimensionnable qui présente, lorsqu’elles sont disponibles, les informations complémentaires : auteur, année, compositeur, traducteur, référence biblique, thèmes, source, historique et note de vérification. Le panneau s’ouvre à 65 % de la hauteur de l’écran et peut être redimensionné entre 30 % et 95 %, afin de ne pas masquer entièrement les paroles.
 
-### Make the words easier to follow
-The reader uses a dark theme with a configurable lyric font size, and lyrics are selectable and copyable (`SelectionArea`). Tap the floating full-screen button to enter **Worship mode**: a black, minimal-distraction view with large centered lyrics. You can start or stop automatic scrolling and change its speed from inside that view. The **Plus** (More) tab also sets a default reading font size (14–40) and scroll speed (5–50); both are saved between sessions.
+### Faciliter la lecture et le chant
+Le lecteur utilise un thème sombre et permet de régler la taille des caractères des paroles. Le texte peut être sélectionné et copié (`SelectionArea`). Le bouton flottant de plein écran ouvre le **mode Louange** : un affichage noir épuré avec de grandes paroles centrées. Le défilement automatique peut être démarré ou arrêté et sa vitesse ajustée depuis cet écran. L’onglet **Plus** permet aussi de choisir la taille de texte par défaut (de 14 à 40) et la vitesse de défilement (de 5 à 50) ; ces préférences sont conservées entre les utilisations.
 
-### Keep and create songs
-- **Favorites (Favoris):** Star any hymn from the list or its reader to add it to the **Favoris** tab; unstar to remove it. The list is saved on the device. A PDF export of the whole favorites list is available from the Favorites screen.
-- **Write (Écrire):** Create a personal song with a title and lyrics, plus optional metadata (author, composer, translator, year, source, biblical reference, themes, history). The editor includes helper buttons for *Couplet*, *Refrain*, *Pont*, and *Séparer une strophe*, a live **Aperçu** (preview), and **Brouillon** (draft) auto-save — if you leave mid-edit, the app offers to restore your draft. Saved songs can be **edited** (Modifier), shared as text, exported to PDF, or deleted. **Mes chants** lists your saved songs and can be searched by title, lyrics, author, or theme.
-- **Share:** From a hymn's reader or a saved song, send the title, lyrics, and metadata through the system share sheet, or generate and share a PDF. The PDF uses A4 pages and splits long lyrics into page-sized line groups.
+### Conserver et créer des chants
+- **Favoris :** touchez l’étoile d’un cantique dans la liste ou le lecteur pour l’ajouter à l’onglet **Favoris** ; touchez-la de nouveau pour le retirer. La liste est enregistrée sur l’appareil. L’écran des favoris permet également d’exporter toute la liste en PDF.
+- **Écrire :** créez un chant personnel avec un titre et des paroles, ainsi que des renseignements facultatifs (auteur, compositeur, traducteur, année, source, référence biblique, thèmes et historique). L’éditeur propose les boutons d’aide *Couplet*, *Refrain*, *Pont* et *Séparer une strophe*, un **Aperçu** en direct et l’enregistrement automatique du **Brouillon**. Si vous quittez l’éditeur avant d’avoir terminé, l’application propose de restaurer le brouillon. Les chants enregistrés peuvent être modifiés, partagés sous forme de texte, exportés en PDF ou supprimés. La section **Mes chants** permet de les rechercher par titre, paroles, auteur ou thème.
+- **Partager :** depuis le lecteur d’un cantique ou d’un chant personnel, envoyez le titre, les paroles et les renseignements associés avec la feuille de partage du système, ou créez et partagez un PDF. Les documents PDF sont au format A4 ; les longues paroles sont réparties sur plusieurs pages.
 
-Bulk export helpers exist for *all favorites* and *all custom songs* as PDFs.
+L’application propose également l’exportation groupée en PDF de tous les favoris et de tous les chants personnels.
 
-### Learn and connect
-The **Apprendre** (Learn) tab embeds an external hymn player at `https://cantiques.yapper.fr/player/?filter=CV` in a WebView. It is separate from the offline hymn collection and needs internet access. The **Plus** tab contains:
+### Apprendre et rester en contact
+L’onglet **Apprendre** intègre dans une vue Web un lecteur de cantiques externe à l’adresse `https://cantiques.yapper.fr/player/?filter=CV`. Ce lecteur est distinct du recueil hors connexion et nécessite une connexion Internet. L’onglet **Plus** comprend :
 
-- **Taille du texte** and **Vitesse de défilement** sliders
-- **À propos** — the developer screen
-- **Sources** — references used for historical data
-- **Plus d'applications** — a "coming soon" notice for *Artist Notebook*
-- **Partager l'application** — shares a Google Play search link
-- The assembly's location (opens Google Maps) and phone number (opens the dialer)
+- les réglages **Taille du texte** et **Vitesse de défilement** ;
+- la page **À propos**, consacrée au développeur ;
+- la page **Sources**, qui répertorie les références utilisées pour les renseignements historiques ;
+- l’entrée **Plus d’applications**, qui affiche une annonce « bientôt disponible » pour *Artist Notebook* ;
+- l’option **Partager l’application**, qui partage un lien de recherche Google Play ;
+- l’emplacement de l’assemblée, qui ouvre Google Maps, et son numéro de téléphone, qui ouvre l’application d’appel.
 
 ---
 
-## Hymn data
+## Données des cantiques
 
-The bundled catalogue lives in `assets/data/chants_de_victoire_hymns.json` (~1.5 MB) and is declared in `pubspec.yaml`. It is a JSON array of objects:
+Le catalogue intégré se trouve dans `assets/data/chants_de_victoire_hymns.json` (environ 1,5 Mo) et est déclaré dans `pubspec.yaml`. Il s’agit d’un tableau JSON composé d’objets :
 
 ```json
 {
@@ -87,139 +89,139 @@ The bundled catalogue lives in `assets/data/chants_de_victoire_hymns.json` (~1.5
 }
 ```
 
-Notes on the schema:
+Remarques sur le format :
 
-- `number`, `title`, and `lyrics` are **required**; all other fields are optional strings.
-- `number` is a string so lettered variants (`25a`) and chorals (`Choral 1`) can share the same model.
-- The two additional fields in the asset (`lyricsReviewStatus`, `statutHistorique`) are **not** read by the app model — they are editorial metadata kept for provenance tracking.
-- Every entry currently carries `auteur`, `annee`, `histoire`, `source`, and `metadataReviewNote`; `themes` is present on 306 of 457 entries.
-- `metadataReviewNote` is shown in shared text but not in the reader card.
+- `number`, `title` et `lyrics` sont **obligatoires** ; les autres champs sont des chaînes facultatives.
+- `number` est une chaîne de caractères afin que les variantes alphabétiques (`25a`) et les chorals (`Choral 1`) puissent utiliser le même modèle.
+- Les deux champs supplémentaires de la ressource (`lyricsReviewStatus` et `statutHistorique`) ne sont **pas** lus par le modèle de l’application. Ce sont des renseignements éditoriaux conservés pour suivre la provenance des données.
+- Chaque entrée comporte actuellement `auteur`, `annee`, `histoire`, `source` et `metadataReviewNote` ; le champ `themes` est présent dans 306 des 457 entrées.
+- `metadataReviewNote` apparaît dans le texte partagé, mais pas dans la fiche du lecteur.
 
-### Validation on load
-The loader (`loadHymnsFromAssets()`) is strict. It throws a `FormatException` — surfacing an error screen with **Réessayer** — when the file:
+### Validation au chargement
+Le chargeur (`loadHymnsFromAssets()`) vérifie strictement le fichier. En cas de problème, il déclenche une `FormatException` et l’application affiche un écran d’erreur avec le bouton **Réessayer**. Cela se produit notamment si le fichier :
 
-- cannot be read from the bundle,
-- is not valid JSON, or is not a top-level **list**,
-- contains an entry that is not a JSON object,
-- has a hymn with an empty/missing `number`, `title`, or `lyrics`,
-- has a non-boolean `isCustom` value,
-- has a **duplicate hymn number**.
+- ne peut pas être lu depuis les ressources intégrées ;
+- ne contient pas de JSON valide ou ne présente pas un **tableau** à la racine ;
+- contient une entrée qui n’est pas un objet JSON ;
+- contient un cantique dont `number`, `title` ou `lyrics` est vide ou manquant ;
+- contient une valeur `isCustom` qui n’est pas booléenne ;
+- contient un **numéro de cantique en double**.
 
-Two checks that are easy to miss when adding content: the file must be a **list at the top level** (not `{"hymns": [...]}`), and no two entries may share a number.
-
----
-
-## How the project is put together
-
-This is a Flutter application targeting Android and iOS. The app logic is currently in a single file, `lib/main.dart` (~3,600 lines).
-
-1. **Model (`Hymn`):** A single class for built-in and custom songs. `toJson()`/`fromJson()` round-trip the optional metadata through the same schema used by the asset file, so custom songs are stored in exactly the same shape.
-2. **Data loading:** `allHymns` holds the in-memory catalogue, with a `_HymnSearchIndex` map built once after load. Search indexes are pre-folded (lowercase + accent-stripped) strings, so each keystroke only folds the query.
-3. **Navigation and screens:** A splash screen loads the catalogue and preferences, then shows five tabs — **Chants, Favoris, Écrire, Apprendre, Plus**. Readers, worship mode, the developer page, and the sources page push on top of those tabs. The UI uses a dark palette with green (`#1B5E20`) and gold accents.
-4. **Reader (`HymnReaderScreen`):** The screen opened for any hymn or saved song. It keeps the favorite state locally, surfaces the hymn's metadata on demand through the **À propos** bottom sheet (`InfoAuteurChant`), and hands the hymn to `WorshipModeScreen` for full-screen reading. Its app bar menu offers export as TXT (system share sheet) or PDF (`PdfGenerator`), and custom songs show no favorite star.
-5. **Local preferences:** `shared_preferences` stores favorite numbers (`favorites`, a string list), custom songs (`customSongs`, JSON-encoded), font size (`fontSize`), scroll speed (`scrollSpeed`), and the write-tab draft (`chantWriterDraftV2`).
-6. **Export:** `pdf` builds A4 documents, `path_provider` supplies the documents directory for the generated file, and `share_plus` opens the native share sheet.
-7. **External content:** `webview_flutter` displays the Learn page; `url_launcher` opens links, the map, and the dialer; `font_awesome_flutter` supplies the social icons on the developer page.
+Lors de l’ajout de contenu, deux vérifications sont importantes : le niveau supérieur du fichier doit être un tableau (et non `{"hymns": [...]}`) et chaque numéro doit être unique.
 
 ---
 
-## What works offline?
+## Architecture du projet
 
-| Activity | Connection needed? |
+Il s’agit d’une application Flutter pour Android et iOS. La logique de l’application se trouve actuellement principalement dans `lib/main.dart` (environ 3 600 lignes).
+
+1. **Modèle (`Hymn`) :** une classe unique représente les chants intégrés et les chants personnels. `toJson()` et `fromJson()` conservent les renseignements facultatifs selon le même format que le fichier de ressources ; les chants personnels sont donc enregistrés sous la même structure.
+2. **Chargement des données :** `allHymns` contient le catalogue en mémoire. Après son chargement, une table `_HymnSearchIndex` est construite une seule fois. Les champs indexés sont normalisés à l’avance (minuscules et accents retirés), de sorte qu’à chaque frappe seule la requête doit être normalisée.
+3. **Navigation et écrans :** un écran de démarrage charge le catalogue et les préférences, puis affiche cinq onglets : **Chants, Favoris, Écrire, Apprendre et Plus**. Le lecteur, le mode Louange, la page du développeur et la page des sources s’ouvrent au-dessus de ces onglets. L’interface utilise une palette sombre avec des accents verts (`#1B5E20`) et dorés.
+4. **Lecteur (`HymnReaderScreen`) :** écran utilisé pour un cantique ou un chant personnel. Il gère l’état des favoris, affiche les renseignements d’un cantique à la demande dans le panneau **À propos** (`InfoAuteurChant`) et ouvre le `WorshipModeScreen` pour la lecture plein écran. Le menu de la barre supérieure permet d’exporter le chant en TXT (feuille de partage du système) ou en PDF (`PdfGenerator`). Les chants personnels ne proposent pas l’étoile des favoris.
+5. **Préférences locales :** `shared_preferences` enregistre les numéros favoris (`favorites`, liste de chaînes), les chants personnels (`customSongs`, JSON encodé), la taille de texte (`fontSize`), la vitesse de défilement (`scrollSpeed`) et le brouillon de l’onglet d’écriture (`chantWriterDraftV2`).
+6. **Exportation :** le paquet `pdf` produit les documents A4, `path_provider` fournit le répertoire où enregistrer le fichier et `share_plus` ouvre la feuille de partage native.
+7. **Contenu externe :** `webview_flutter` affiche la page Apprendre ; `url_launcher` ouvre les liens, la carte et l’application d’appel ; `font_awesome_flutter` fournit les icônes de réseaux sociaux de la page du développeur.
+
+---
+
+## Fonctionnement hors connexion
+
+| Fonction | Connexion requise ? |
 | --- | --- |
-| Browse and read bundled hymn lyrics | No |
-| Search hymns, use worship mode, manage favorites | No |
-| Write and edit songs, change reading preferences | No |
-| Export and share a PDF | No (sharing depends on the destination app) |
-| Open the Learn tab's external page | **Yes** |
-| Open web links, map, or share through another app | Depends on the destination app and service |
+| Parcourir et lire les paroles intégrées | Non |
+| Rechercher un cantique, utiliser le mode Louange et gérer les favoris | Non |
+| Écrire et modifier des chants, changer les préférences de lecture | Non |
+| Exporter et partager un PDF | Non (le partage dépend de l’application de destination) |
+| Ouvrir la page externe de l’onglet Apprendre | **Oui** |
+| Ouvrir un lien, une carte ou partager avec une autre application | Selon le service ou l’application de destination |
 
-Data stored in `shared_preferences` remains on that installation unless the device or app data is cleared. The project does **not** implement sign-in, synchronization, or a backup/restore workflow — uninstalling the app loses custom songs and favorites.
+Les données enregistrées avec `shared_preferences` restent sur l’installation, sauf si les données de l’application ou l’appareil sont effacés. Le projet ne propose **ni connexion à un compte, ni synchronisation, ni sauvegarde et restauration**. La désinstallation de l’application entraîne la perte des chants personnels et des favoris.
 
 ---
 
-## Run the project
+## Installation et exécution
 
-### Prerequisites
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart `>=3.0.0 <4.0.0`
-- For iOS: **macOS**, Xcode 15 or newer, CocoaPods, and an iOS 15.0+ device or simulator
-- For Android: the Android SDK and a device or emulator
+### Prérequis
+- Le [SDK Flutter](https://docs.flutter.dev/get-started/install) et Dart `>=3.0.0 <4.0.0`.
+- Pour iOS : **macOS**, Xcode 15 ou ultérieur, CocoaPods et un appareil ou simulateur sous iOS 15.0 ou ultérieur.
+- Pour Android : le SDK Android et un appareil ou émulateur.
 
-The project was created with **Flutter 3.47.5 (stable)** and targets **iOS 15.0**.
+Le projet a été créé avec **Flutter 3.47.5 (canal stable)** et cible iOS 15.0.
 
-### Commands
-From the project root:
+### Commandes de base
+Depuis la racine du projet :
 
 ```sh
 flutter pub get
-flutter devices          # confirm a device or simulator is available
+flutter devices          # vérifie qu’un appareil ou simulateur est disponible
 flutter run
 ```
 
-### Build for Android
+### Générer une version Android
 
 ```sh
-flutter build apk              # debug-friendly APK
-flutter build appbundle        # Play Store AAB
+flutter build apk              # génère un fichier APK
+flutter build appbundle        # génère un paquet AAB pour le Play Store
 ```
 
-### Build for iOS (requires macOS + Xcode)
+Pour télécharger l’APK de la version 1.0.0, rendez-vous sur le [site officiel Chants de Victoire Historique](https://chantsdevictoirehistoirque.cybernet1819.workers.dev/).
+
+### Générer une version iOS (macOS requis)
 
 ```sh
-flutter build ios --release --no-codesign   # compile check without signing
-open ios/Runner.xcworkspace                 # archive for TestFlight/App Store
+flutter build ios --release --no-codesign   # vérifie la compilation sans signature
+open ios/Runner.xcworkspace                 # ouvre l’espace de travail pour l’archivage
 ```
 
-Or simply `flutter run` on a connected iPhone or simulator from a Mac.
+Vous pouvez aussi lancer `flutter run` depuis un Mac lorsqu’un iPhone ou un simulateur est connecté.
 
-> **Cannot build iOS from Windows.** The `ios/` folder can be edited on any OS, but Xcode and the iOS toolchain only run on macOS.
+> **La compilation iOS n’est pas possible sous Windows.** Le dossier `ios/` peut être modifié depuis n’importe quel système, mais Xcode et la chaîne de compilation iOS ne fonctionnent que sous macOS.
 
 ---
 
-## Platform notes
+## Notes propres aux plateformes
 
 ### iOS
-The `ios/` folder is a standard Flutter project using **Swift Package Manager** for plugins (there is intentionally **no `Podfile`** — the plugins are wired through `Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage`, referenced by `project.pbxproj`).
+Le dossier `ios/` est un projet Flutter standard qui utilise **Swift Package Manager** pour les greffons. Il n’y a volontairement **pas de `Podfile`** : les greffons sont reliés par `Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage`, référencé dans `project.pbxproj`.
 
-Key settings:
-
-| Setting | Value |
+| Paramètre | Valeur |
 | --- | --- |
-| Deployment target | iOS `15.0` |
-| Bundle identifier | `com.example.chantDeVictoire` (**change before release**) |
-| Display name | `Chant De Victoire` |
-| Device family | iPhone + iPad |
-| Flutter entry | `AppDelegate` (`FlutterImplicitEngineDelegate`) + `SceneDelegate` (`FlutterSceneDelegate`) |
-| Registered plugins | `share_plus`, `shared_preferences_foundation`, `url_launcher_ios`, `webview_flutter_wkwebview` |
+| Version minimale d’iOS | `15.0` |
+| Identifiant de paquet | `com.example.chantDeVictoire` (**à modifier avant publication**) |
+| Nom affiché | `Chant De Victoire` |
+| Appareils pris en charge | iPhone et iPad |
+| Point d’entrée Flutter | `AppDelegate` (`FlutterImplicitEngineDelegate`) et `SceneDelegate` (`FlutterSceneDelegate`) |
+| Greffons enregistrés | `share_plus`, `shared_preferences_foundation`, `url_launcher_ios`, `webview_flutter_wkwebview` |
 
-**Before publishing to the App Store:**
+**Avant la publication sur l’App Store :**
 
-1. Change `PRODUCT_BUNDLE_IDENTIFIER` from `com.example.*` to your own reverse-DNS identifier in `ios/Runner.xcodeproj/project.pbxproj` (all three Runner configurations).
-2. Set your **Team** in Xcode → *Runner* → *Signing & Capabilities* (Automatic signing).
-3. Optionally add `ITSAppUsesNonExemptEncryption = <false/>` to `Info.plist` to skip the export-compliance question on each upload. The app uses only standard HTTPS via `web_view_flutter` and `url_launcher`, so `false` is normally correct — confirm with Apple's guidance for your case.
-4. The Learn WebView loads an HTTPS page, so no `NSAppTransportSecurity` exception is needed. If you later load `http://` URLs, you will need one.
+1. Remplacez `PRODUCT_BUNDLE_IDENTIFIER` (`com.example.*`) par votre propre identifiant au format DNS inversé dans `ios/Runner.xcodeproj/project.pbxproj` (dans les trois configurations Runner).
+2. Dans Xcode, définissez votre **Team** sous *Runner* → *Signing & Capabilities* et activez la signature automatique.
+3. Facultatif : ajoutez `ITSAppUsesNonExemptEncryption = <false/>` dans `Info.plist` pour éviter de répondre à la question sur la conformité à l’exportation à chaque envoi. L’application utilise uniquement HTTPS standard via `webview_flutter` et `url_launcher` ; la valeur `false` convient généralement, mais vérifiez les consignes actuelles d’Apple pour votre situation.
+4. La vue Web de l’onglet Apprendre charge une page HTTPS ; aucune exception `NSAppTransportSecurity` n’est donc nécessaire. Si vous chargez ultérieurement des adresses `http://`, une exception devra être configurée.
 
 ### Android
-The Android project uses Kotlin DSL build files (`build.gradle.kts`), application ID `com.example.chant_de_victoire`, and a Kotlin `MainActivity`. Change the application ID and app label in `android/app/build.gradle.kts` and `AndroidManifest.xml` before publishing.
+Le projet Android utilise des fichiers de compilation Kotlin DSL (`build.gradle.kts`), l’identifiant d’application `com.example.chant_de_victoire` et une activité `MainActivity` écrite en Kotlin. Avant la publication, modifiez l’identifiant d’application et le libellé dans `android/app/build.gradle.kts` et `AndroidManifest.xml`.
 
 ---
 
-## Project structure
+## Structure du projet
 
-```
+```text
 chant_de_victoire/
 ├── lib/
-│   └── main.dart                               # entire app: model, loader, screens, PDF export
+│   └── main.dart                               # application : modèles, chargement, écrans et export PDF
 ├── assets/
 │   └── data/
-│       └── chants_de_victoire_hymns.json       # 457 bundled hymns & chorals (~1.5 MB)
-├── android/                                    # Kotlin DSL Gradle project
+│       └── chants_de_victoire_hymns.json       # 457 cantiques et chorals (environ 1,5 Mo)
+├── android/                                    # projet Gradle Kotlin DSL
 ├── ios/
 │   ├── Runner/
 │   │   ├── AppDelegate.swift
 │   │   ├── SceneDelegate.swift
 │   │   ├── Info.plist
-│   │   └── Base.lproj/                         # Main & LaunchScreen storyboards
+│   │   └── Base.lproj/                         # fichiers storyboard Main et LaunchScreen
 │   ├── Runner.xcodeproj/
 │   └── Runner.xcworkspace/
 ├── pubspec.yaml
@@ -228,45 +230,45 @@ chant_de_victoire/
 
 ---
 
-## Known limitations and placeholders
+## Limites connues et éléments à compléter
 
-These are visible in the code today and worth fixing before a public release:
+Voici les limites et éléments provisoires visibles dans le code, à vérifier avant une diffusion publique :
 
-- **Developer screen contact details are placeholders:** the email and phone show `XXX XXX XXX`.
-- **Social links are partly generic:** the Instagram, YouTube, and LinkedIn icons open the sites' home pages rather than a profile. The WhatsApp, Facebook, and TikTok links point to specific accounts — verify them.
-- **“Partager l'application”** shares a *Google Play search* URL, not an app listing. If the app is on the App Store, the link will send iOS users to Google Play.
-- **“Plus d'applications”** is a "coming soon" placeholder (*Artist Notebook*).
-- **Bundle identifiers are `com.example.*`** on both platforms.
-- **No automated tests.** `test/` is empty, and `ios/RunnerTests/RunnerTests.swift` contains only the template test, which asserts nothing.
-- **The asset does not include application launcher icons.** `flutter_launcher_icons` in `pubspec.yaml` points at `assets/icon/icon.png`, and that file is missing. Create `assets/icon/icon.png` and run `dart run flutter_launcher_icons` if you want generated icons; otherwise the existing default Flutter icons are used.
-- **Encoding check needed on the hymn file.** Raw inspection of `assets/data/chants_de_victoire_hymns.json` (read with UTF-8) showed sequences such as `Ã©` and `â€™`. This usually means the file is Windows-1252 encoded while the app decodes it as UTF-8, which would render accents as mojibake (`bÃ©nissons` instead of `bénissons`). `flutter analyze` cannot detect this. Verify by opening the asset as UTF-8, or by reading hymn 1 on a device; if it is affected, re-save the file as UTF-8.
-- **All app logic is in `lib/main.dart`.** It is 3,751 lines, but the file is longer than its content: whole class blocks (`Hymn`, `HymnReaderScreen`/`_HymnReaderScreenState`) appear twice, and the second copy shadows the first. A duplicate `HymnReaderScreen` makes the project **fail to compile** with `duplicate_definition`; it was removed so `flutter analyze` reports no issues, but the remaining duplicate `Hymn` block and commented-out screens should be cleaned up. Splitting the file into `models/`, `screens/`, `services/`, and `widgets/` would make the project much easier to maintain.
-- **UI changes in the reader must be kept in one place.** Because `main.dart` has (and has had) duplicated reader code, edit the definition near the top of the file — the `// ======================== READER ========================` section — and verify with `flutter analyze --no-pub` that no duplicate class came back.
-
----
-
-## Sources and content considerations
-
-The hymn texts are drawn from the *Chants de Victoire* tradition; the 1915 edition referenced below is public domain in most jurisdictions, but modern French adaptations, translations, and editorial notes may still be protected. Confirm the status of the specific texts and translations you ship.
-
-Historical notes are attached to each hymn record. The **Sources** screen (`Plus → Sources`) lists the references used to check that material:
-
-- [Chants de Victoire — full text (1915)](https://archive.org/details/chantsdevictoire00unse/page/n5/mode/2up) on Internet Archive
-- [Hymnary.org](https://hymnary.org) — hymnological database
-- [Cantiquest](https://cantiquest.com)
-- [JEMAF](https://jemaf.fr)
-- [Chants et Hymnes Chrétiens](https://chantsethymneschretiens.blogspot.com)
-
-This is a **list of reference sites**, not a per-hymn citation system with page-level provenance. Each record also has its own `source` field, which is where per-hymn references live.
-
-Before distributing the app or its content, review:
-
-- the rights to hymn texts and translations, and to any exported PDFs,
-- whether the historical claims in `histoire` fields are accurate to the edition consulted,
-- the licence for the app code (no `LICENSE` file is currently included).
-
-The developer page credits **Br. Mbuna Kelly Glenn A.** as founder and developer and describes the aim as "preserving worship, strengthening spiritual discipline, and modernizing sacred hymn access for believers everywhere."
+- **Les coordonnées de contact de la page du développeur sont provisoires :** l’adresse e-mail et le numéro de téléphone affichent `XXX XXX XXX`.
+- **Certains liens de réseaux sociaux sont génériques :** les icônes Instagram, YouTube et LinkedIn ouvrent les pages d’accueil de ces services au lieu d’un profil. Les liens WhatsApp, Facebook et TikTok pointent vers des comptes précis ; vérifiez qu’ils sont toujours valides.
+- **L’option « Partager l’application »** partage une adresse de recherche Google Play, et non la fiche de l’application. Si l’application est publiée sur l’App Store, le lien dirigera les utilisateurs iOS vers Google Play.
+- **L’entrée « Plus d’applications »** est provisoire et annonce *Artist Notebook* comme « bientôt disponible ».
+- **Les identifiants de paquet sont `com.example.*`** sur les deux plateformes et doivent être remplacés avant publication.
+- **Aucun test automatisé n’est présent.** Le dossier `test/` est vide et `ios/RunnerTests/RunnerTests.swift` ne contient que le test modèle, sans vérification réelle.
+- **Les icônes de lancement de l’application ne sont pas fournies dans les ressources.** `flutter_launcher_icons` dans `pubspec.yaml` pointe vers `assets/icon/icon.png`, fichier absent. Pour générer les icônes, créez `assets/icon/icon.png`, puis lancez `dart run flutter_launcher_icons` ; sinon, les icônes Flutter par défaut sont utilisées.
+- **L’encodage du fichier de cantiques doit être vérifié.** Une inspection brute de `assets/data/chants_de_victoire_hymns.json` en UTF-8 a révélé des séquences telles que `Ã©` et `â€™`. Cela peut indiquer que le fichier est encodé en Windows-1252 alors que l’application le lit en UTF-8 ; les accents pourraient alors s’afficher de façon incorrecte (`bÃ©nissons` au lieu de `bénissons`). `flutter analyze` ne détecte pas ce problème. Vérifiez le fichier en UTF-8 ou lisez le cantique 1 sur un appareil ; si le problème est confirmé, réenregistrez le fichier en UTF-8.
+- **La logique de l’application est concentrée dans `lib/main.dart`.** Le fichier compte 3 751 lignes, mais sa taille dépasse le contenu utile : des blocs de classes entiers (`Hymn`, `HymnReaderScreen` et `_HymnReaderScreenState`) apparaissent deux fois, la seconde copie remplaçant la première. Une définition en double de `HymnReaderScreen` faisait échouer la compilation avec `duplicate_definition` ; elle a été supprimée afin que `flutter analyze` ne signale plus d’erreur. Le bloc `Hymn` en double et les écrans commentés restent à nettoyer. Une séparation en dossiers `models/`, `screens/`, `services/` et `widgets/` faciliterait la maintenance.
+- **Les modifications du lecteur doivent être apportées au bon endroit.** Comme `main.dart` a contenu des définitions de lecteur en double, modifiez celle située près du début du fichier, dans la section `// ======================== READER ========================`, puis vérifiez qu’aucune classe en double n’a été réintroduite avec `flutter analyze --no-pub`.
 
 ---
 
-*Chants de Victoire — the words for worship, close at hand.*
+## Sources et droits relatifs au contenu
+
+Les paroles proviennent de la tradition des *Chants de Victoire*. L’édition de 1915 mentionnée ci-dessous est dans le domaine public dans de nombreux pays, mais les adaptations françaises modernes, les traductions et les notes éditoriales peuvent encore être protégées. Vérifiez les droits applicables aux textes et traductions que vous distribuez.
+
+Des renseignements historiques sont associés aux cantiques. L’écran **Sources** (onglet **Plus** → **Sources**) répertorie les références utilisées pour les vérifier :
+
+- [Chants de Victoire — texte intégral de l’édition de 1915](https://archive.org/details/chantsdevictoire00unse/page/n5/mode/2up) sur Internet Archive ;
+- [Hymnary.org](https://hymnary.org), base de données consacrée à l’histoire des cantiques ;
+- [Cantiquest](https://cantiquest.com) ;
+- [JEMAF](https://jemaf.fr) ;
+- [Chants et Hymnes Chrétiens](https://chantsethymneschretiens.blogspot.com).
+
+Il s’agit d’une **liste de sites de référence**, et non d’un système de citations détaillées indiquant une page pour chaque cantique. Chaque entrée possède également un champ `source` où sont conservées les références propres au chant.
+
+Avant de distribuer l’application ou son contenu, vérifiez :
+
+- les droits relatifs aux paroles, aux traductions et aux PDF exportés ;
+- l’exactitude des informations historiques du champ `histoire` par rapport à l’édition consultée ;
+- la licence du code de l’application (aucun fichier `LICENSE` n’est actuellement présent).
+
+La page du développeur présente **Br. Mbuna Kelly Glenn A.** comme fondateur et développeur. Elle décrit l’objectif du projet comme la préservation du culte, le renforcement de la discipline spirituelle et la modernisation de l’accès aux cantiques sacrés pour les croyants.
+
+---
+
+*Chants de Victoire Historique — les paroles de louange à portée de main.*
