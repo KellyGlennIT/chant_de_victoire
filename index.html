@@ -1,0 +1,532 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chants de Victoire Historique &ndash; Cantiques chr&#233;tiens &#224; Yaound&#233;</title>
+  <meta name="description" content="Chants de Victoire Historique r&#233;unit 457 cantiques chr&#233;tiens et vous pr&#233;sente le Minist&#232;re J&#233;sus-Christ Mon Premier Amour &#224; Akak I, Yaound&#233;.">
+  <meta name="theme-color" content="#9E1A1E">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Chants de Victoire Historique">
+  <meta property="og:title" content="Chants de Victoire Historique &ndash; Cantiques chr&#233;tiens &#224; Yaound&#233;">
+  <meta property="og:description" content="Chants de Victoire Historique r&#233;unit 457 cantiques chr&#233;tiens et vous pr&#233;sente le Minist&#232;re J&#233;sus-Christ Mon Premier Amour &#224; Akak I, Yaound&#233;.">
+  <meta property="og:image" content="./images/logo-chant-de-victoire.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preload" href="./images/logo-chant-de-victoire.webp" as="image" type="image/webp">
+
+  <style>
+    :root {
+      --red: #9E1A1E;
+      --red-dark: #7A1216;
+      --gold: #B8862B;
+      --gold-soft: #F3E6C8;
+      --cream: #FBF7F0;
+      --paper: #FFFFFF;
+      --ink: #2B211C;
+      --muted: #6B5D55;
+      --line: #E9DFCF;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius: 18px;
+      --max: 1080px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a { color: var(--red); }
+    a:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -3rem;
+      background: var(--red); color: #fff; padding: .5rem 1rem; border-radius: 8px; z-index: 10;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ---------- En-tête ---------- */
+    .site-header {
+      background: rgba(251, 247, 240, .92);
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 5;
+      -webkit-backdrop-filter: saturate(1.4) blur(8px);
+      backdrop-filter: saturate(1.4) blur(8px);
+    }
+    .site-header .container {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 64px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: var(--serif); font-weight: 700; font-size: 1.15rem;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .nav { display: flex; gap: 1.5rem; }
+    .nav a {
+      color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500;
+    }
+    .nav a:hover { color: var(--red); }
+    .nav { flex-wrap: wrap; }
+    .lang-switch { flex: none; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--red); padding: .5rem .85rem; font: 600 .9rem var(--sans); cursor: pointer; }
+    .lang-switch:hover { background: var(--gold-soft); }
+    @media (max-width: 700px) {
+      .site-header .container { flex-wrap: wrap; padding-block: .6rem; }
+      .nav { order: 3; width: 100%; gap: 1rem; overflow-x: auto; padding-bottom: .2rem; }
+      .nav a { white-space: nowrap; }
+    }
+
+    /* ---------- Accueil ---------- */
+    .hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 7vw, 5rem); }
+    .hero .container {
+      display: grid; gap: clamp(2rem, 5vw, 4rem);
+      grid-template-columns: 1.15fr .85fr; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin: 0 0 1rem;
+    }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; color: var(--ink); }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; letter-spacing: -.01em; }
+    h1 span { color: var(--red); }
+    .lead {
+      font-size: clamp(1.1rem, 2.1vw, 1.25rem); color: var(--muted);
+      margin: 1.25rem 0 2rem; max-width: 34em;
+    }
+    .verse {
+      font-family: var(--serif); font-style: italic; color: var(--muted);
+      border-left: 3px solid var(--gold); padding-left: 1rem; margin: 2rem 0 0; font-size: 1rem;
+    }
+    .verse cite { display: block; font-style: normal; font-size: .85rem; margin-top: .25rem; color: var(--gold); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+      background: var(--red); color: #fff; text-decoration: none;
+      font-weight: 600; font-size: 1.1rem;
+      padding: 1rem 1.75rem; border-radius: 999px; border: 0; cursor: pointer;
+      box-shadow: 0 10px 24px -10px rgba(158, 26, 30, .6);
+      transition: background-color .15s ease;
+    }
+    .btn:hover { background: var(--red-dark); }
+    .btn svg { width: 1.25em; height: 1.25em; flex: none; }
+    .btn-meta { margin: .85rem 0 0; font-size: .9rem; color: var(--muted); }
+    .notice {
+      margin: 1rem 0 0; padding: .85rem 1rem; border-radius: 12px;
+      background: var(--gold-soft); color: #5A4316; font-size: .95rem; max-width: 30em;
+    }
+    .notice[hidden] { display: none; }
+
+    .hero-visual { display: flex; justify-content: center; }
+    .logo-frame {
+      position: relative; width: min(100%, 360px); aspect-ratio: 1;
+      padding: 1.25rem; border-radius: 36px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 60px -30px rgba(43, 33, 28, .35);
+    }
+    .logo-frame img { width: 100%; height: 100%; border-radius: 24px; }
+
+    @media (max-width: 820px) {
+      .hero .container { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { order: -1; }
+      .logo-frame { width: min(62vw, 260px); border-radius: 30px; padding: 1rem; }
+      .lead { margin-inline: auto; }
+      .verse { text-align: left; max-width: 28em; margin-inline: auto; }
+    }
+
+    /* ---------- Sections ---------- */
+    section { scroll-margin-top: 72px; }
+    .section { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+    .section-alt { background: var(--paper); border-block: 1px solid var(--line); }
+    .section-head { max-width: 40em; margin: 0 auto 2.75rem; text-align: center; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
+    .section-head p { color: var(--muted); margin: .75rem 0 0; }
+    .rule {
+      width: 56px; height: 3px; background: var(--gold); border-radius: 2px; margin: 1rem auto 0;
+    }
+
+    /* Fonctionnalités */
+    .features {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    }
+    .feature {
+      background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: rgba(158, 26, 30, .08); color: var(--red); margin-bottom: 1rem;
+    }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+    /* Installation */
+    .install {
+      display: grid; gap: 2.5rem; grid-template-columns: 1fr 1fr; align-items: start;
+    }
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    .steps li {
+      counter-increment: step; position: relative;
+      padding: 0 0 1.6rem 3.5rem;
+    }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 0;
+      width: 2.3rem; height: 2.3rem; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--red); color: #fff; font-weight: 700; font-family: var(--serif);
+    }
+    .steps h3 { font-size: 1.15rem; margin: .2rem 0 .3rem; }
+    .steps p { margin: 0; color: var(--muted); font-size: .98rem; }
+    .install-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+    .install-card h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+    .install-card p { margin: 0 0 1rem; color: var(--muted); font-size: .98rem; }
+    .install-card p:last-of-type { margin-bottom: 1.5rem; }
+    @media (max-width: 820px) { .install { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { .btn { width: 100%; padding: 1rem 1.25rem; } }
+
+    /* ---------- Assemblée ---------- */
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
+    .location-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 4vw, 2rem); }
+    .location-card h3 { font-size: 1.4rem; margin-bottom: .65rem; }
+    .location-card p { color: var(--muted); margin: .4rem 0 1.25rem; }
+    .location-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .location-actions .btn { font-size: 1rem; padding: .8rem 1.2rem; }
+    .map-frame { width: 100%; min-height: 340px; height: 100%; border: 0; border-radius: var(--radius); background: var(--line); }
+    @media (max-width: 820px) { .location-grid { grid-template-columns: 1fr; } .map-frame { min-height: 300px; } }
+
+    /* ---------- Pied de page ---------- */
+    .site-footer {
+      background: #241A16; color: #D9CFC6; padding: 2.75rem 0; font-size: .95rem;
+    }
+    .site-footer .container {
+      display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center;
+    }
+    .site-footer strong { color: #fff; font-family: var(--serif); font-size: 1.1rem; }
+    .site-footer p { margin: .2rem 0; }
+    .site-footer a { color: #E9C77B; }
+    .copyright { color: #A89A90; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./" aria-label="Chants de Victoire Historique, accueil">
+        <img src="./images/logo-chant-de-victoire.webp" alt="" width="34" height="34">
+        Chants de Victoire Historique
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#installation">Installation</a>
+        <a href="#installation" data-apk-link>Télécharger</a>
+        <a href="#assemblee">L'assemblée</a>
+      </nav>
+      <button class="lang-switch" type="button" aria-label="Switch to English" data-lang-switch>English</button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ===================== Accueil ===================== -->
+    <section class="hero" aria-labelledby="titre">
+      <div class="container">
+        <div>
+          <p class="eyebrow">Application Android gratuite</p>
+          <h1 id="titre">Chants de <span>Victoire</span> Historique</h1>
+          <p class="lead">
+            Le recueil de cantiques <em>Chants de Victoire</em> toujours avec vous&nbsp;:
+            457&nbsp;cantiques et chorals en français, consultables sans connexion Internet,
+            pour la louange personnelle comme pour le chant en assemblée.
+          </p>
+
+          <!-- Le lien de téléchargement se configure dans config.js (APK_URL). -->
+          <a class="btn" href="#installation" data-apk-link>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-i18n="download">Télécharger l'application</span>
+          </a>
+          <p class="btn-meta">Fichier APK pour téléphones et tablettes Android</p>
+          <p class="notice" role="status" hidden data-apk-notice>
+            Le téléchargement sera disponible très prochainement. Merci de votre patience&nbsp;!
+          </p>
+
+          <blockquote class="verse">
+            «&nbsp;Chantez à l'Éternel un cantique nouveau&nbsp;!&nbsp;»
+            <cite>Psaume 96.1</cite>
+          </blockquote>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-frame">
+            <picture>
+              <source srcset="./images/logo-chant-de-victoire.webp" type="image/webp">
+              <img src="./images/logo-chant-de-victoire.png" width="512" height="512"
+                   alt="Logo de Chants de Victoire Historique : une croix, un livre ouvert et une clé de sol">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Fonctionnalités ===================== -->
+    <section id="fonctionnalites" class="section section-alt" aria-labelledby="titre-fonctionnalites">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titre-fonctionnalites">Tout pour chanter et méditer</h2>
+          <p>Une application simple, pensée pour la lecture, le chant et la mémoire des cantiques.</p>
+          <div class="rule" aria-hidden="true"></div>
+        </div>
+
+        <ul class="features">
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6v18H4a2 2 0 0 1-2-2z"/><path d="M22 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z"/></svg>
+            </div>
+            <h3>Le recueil complet</h3>
+            <p>414&nbsp;cantiques numérotés et 43&nbsp;chorals, avec l'auteur, le compositeur, l'année, les références bibliques et l'histoire de chaque chant.</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3>Recherche rapide</h3>
+            <p>Retrouvez un chant par son numéro, son titre, son auteur, son thème ou quelques mots des paroles, même sans saisir les accents.</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.9a10 10 0 0 1 14 0"/><path d="m3 3 18 18"/></svg>
+            </div>
+            <h3>Sans connexion</h3>
+            <p>Les paroles sont intégrées à l'application&nbsp;: consultez vos cantiques partout, même sans réseau.</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            </div>
+            <h3>Mode louange</h3>
+            <p>Un affichage plein écran aux grands caractères, avec défilement automatique réglable, pour chanter sans vous interrompre.</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>
+            </div>
+            <h3>Favoris et chants personnels</h3>
+            <p>Gardez vos cantiques préférés à portée de main et écrivez vos propres chants, avec couplets, refrains et enregistrement automatique du brouillon.</p>
+          </li>
+          <li class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            </div>
+            <h3>Partage et PDF</h3>
+            <p>Partagez un cantique en texte ou exportez-le en PDF pour l'imprimer ou l'envoyer à votre chorale et à votre assemblée.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== Installation ===================== -->
+    <section id="installation" class="section" aria-labelledby="titre-installation">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titre-installation">Installer l'application sur Android</h2>
+          <p>Quelques étapes suffisent pour installer Chant de Victoire sur votre téléphone ou votre tablette.</p>
+          <div class="rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="install">
+          <ol class="steps">
+            <li>
+              <h3>Téléchargez le fichier</h3>
+              <p>Appuyez sur le bouton «&nbsp;Télécharger l'application&nbsp;» depuis votre appareil Android pour récupérer le fichier APK.</p>
+            </li>
+            <li>
+              <h3>Ouvrez le fichier téléchargé</h3>
+              <p>Une fois le téléchargement terminé, touchez la notification ou ouvrez le fichier depuis le dossier «&nbsp;Téléchargements&nbsp;».</p>
+            </li>
+            <li>
+              <h3>Autorisez l'installation</h3>
+              <p>Si Android vous le demande, autorisez votre navigateur ou votre gestionnaire de fichiers à «&nbsp;installer des applications inconnues&nbsp;», puis revenez en arrière.</p>
+            </li>
+            <li>
+              <h3>Installez et chantez</h3>
+              <p>Appuyez sur «&nbsp;Installer&nbsp;», puis ouvrez Chant de Victoire. L'application est prête à l'emploi.</p>
+            </li>
+          </ol>
+
+          <aside class="install-card" aria-labelledby="titre-securite">
+            <h3 id="titre-securite">Bon à savoir</h3>
+            <p>L'application est distribuée sous forme de fichier APK, en dehors du Play Store. Le message d'avertissement d'Android est donc normal&nbsp;: téléchargez toujours l'application depuis ce site officiel.</p>
+            <p>Vos favoris et vos chants personnels restent enregistrés uniquement sur votre appareil. Aucun compte n'est nécessaire.</p>
+            <a class="btn" href="#installation" data-apk-link>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span data-i18n="download">Télécharger l'application</span>
+            </a>
+            <p class="notice" role="status" hidden data-apk-notice>
+              Le téléchargement sera disponible très prochainement. Merci de votre patience&nbsp;!
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="assemblee" class="section section-alt" aria-labelledby="titre-assemblee">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titre-assemblee">Nous rendre visite &#224; Yaound&#233;</h2>
+          <p>Retrouvez les coordonn&#233;es de l'assembl&#233;e et pr&#233;parez votre itin&#233;raire.</p>
+          <div class="rule" aria-hidden="true"></div>
+        </div>
+        <div class="location-grid">
+          <div class="location-card">
+            <h3>Minist&#232;re J&#233;sus-Christ Mon Premier Amour</h3>
+            <p>Akak I, Yaound&#233;, Cameroun<br>Rep&#232;re Google Maps sur la route d'entr&#233;e de l'assembl&#233;e pour faciliter votre arriv&#233;e.</p>
+            <p><strong>T&#233;l&#233;phone :</strong> <a href="tel:+237677172614">+237 677 17 26 14</a></p>
+            <p>Contactez l'assembl&#233;e pour confirmer les horaires de rencontre avant de vous d&#233;placer.</p>
+            <div class="location-actions">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=3.9820564154625577%2C11.552383506294523" target="_blank" rel="noopener noreferrer">Voir l'itin&#233;raire</a>
+              <a class="btn" href="tel:+237677172614">Appeler l'assembl&#233;e</a>
+            </div>
+          </div>
+          <iframe class="map-frame" title="Carte Google Maps du Minist&#232;re J&#233;sus-Christ Mon Premier Amour &#224; Akak I, Yaound&#233;" src="https://maps.google.com/maps?q=3.9820564154625577%2C11.552383506294523&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <strong>Chants de Victoire Historique</strong>
+        <p>Application conçue et développée par Br. Mbuna Kelly Glenn A., fondateur et développeur.</p>
+        <p><a href="https://wa.me/qr/2BVUI7FWVMIPD1" rel="noopener noreferrer" target="_blank">Contacter le développeur sur WhatsApp</a></p>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> Chants de Victoire Historique. <span data-i18n="copyright">Tous droits réservés.</span></p>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      var url = ((window.CDV_CONFIG || {}).APK_URL || "").trim();
+      var links = document.querySelectorAll("[data-apk-link]");
+      var notices = document.querySelectorAll("[data-apk-notice]");
+
+      for (var i = 0; i < links.length; i++) {
+        if (url) {
+          links[i].href = url;
+          links[i].setAttribute("rel", "noopener");
+        } else {
+          // Aucun lien APK configuré : on affiche un message plutôt qu'un lien cassé.
+          links[i].addEventListener("click", function (e) {
+            e.preventDefault();
+            for (var j = 0; j < notices.length; j++) notices[j].hidden = false;
+            var target = this.closest(".install-card") ? notices[notices.length - 1] : notices[0];
+            if (target && target.scrollIntoView) target.scrollIntoView({ block: "center" });
+          });
+        }
+      }
+
+      var year = document.querySelector("[data-year]");
+      if (year) year.textContent = new Date().getFullYear();
+
+      var languageButton = document.querySelector("[data-lang-switch]");
+      var translatable = [];
+      var english = {
+        skip: "Skip to content", "nav-features": "Features", "nav-install": "Installation", "nav-download": "Download", "nav-location": "Our church",
+        eyebrow: "Free Android app", lead: "Keep the <em>Chants de Victoire</em> hymnbook with you: 457 French hymns and chorales, available offline for personal worship and congregational singing.",
+        download: "Download the app", "apk-meta": "APK file for Android phones and tablets", "apk-notice": "The download will be available soon. Thank you for your patience!",
+        verse: "“Sing to the Lord a new song!”", "verse-cite": "Psalm 96:1", "features-title": "Sing, worship and reflect", "features-intro": "A simple app designed for reading, singing and remembering hymns.",
+        "feature-collection-title": "The complete collection", "feature-collection": "414 numbered hymns and 43 chorales, with the author, composer, year, biblical references and history of each song.",
+        "feature-search-title": "Quick search", "feature-search": "Find a hymn by number, title, author, theme or a few words of its lyrics—even without typing accents.",
+        "feature-offline-title": "Works offline", "feature-offline": "Lyrics are included in the app, so you can read your hymns anywhere, even without a connection.",
+        "feature-worship-title": "Worship mode", "feature-worship": "A full-screen view with large text and adjustable auto-scroll helps you sing without interruption.",
+        "feature-favorites-title": "Favorites and your own songs", "feature-favorites": "Keep favorite hymns close and write your own songs with verses, choruses and automatic draft saving.",
+        "feature-share-title": "Sharing and PDF", "feature-share": "Share a hymn as text or export it as a PDF to print or send to your choir and congregation.",
+        "install-title": "Install the app on Android", "install-intro": "Follow a few simple steps to install Chant de Victoire on your phone or tablet.",
+        "step-download-title": "Download the file", "step-download": "On your Android device, tap “Download the app” to get the APK file.",
+        "step-open-title": "Open the downloaded file", "step-open": "When the download is complete, tap the notification or find the file in your Downloads folder.",
+        "step-authorize-title": "Allow installation", "step-authorize": "If Android asks, allow your browser or file manager to install unknown apps, then return to the installer.",
+        "step-install-title": "Install and sing", "step-install": "Tap “Install”, then open Chant de Victoire. The app is ready to use.",
+        "install-note-title": "Good to know", "install-note": "The app is distributed as an APK outside the Play Store, so Android may show a security warning. For your safety, only download it from this official website.",
+        "install-privacy": "Your favorites and personal songs stay on your device. No account is required.",
+        "location-title": "Visit us in Yaoundé", "location-intro": "Find the church’s location and contact details, and plan your route.",
+        "church-name": "Ministère Jésus-Christ Mon Premier Amour", "location-details": "Akak I, Yaoundé, Cameroon<br>The map pin marks the assembly's entrance road; use it to plan your route.",
+        "location-hours": "Please contact the church to confirm service times before visiting.", "phone-label": "Phone:", directions: "Get directions", call: "Call the church",
+        "developer-credit": "Designed and developed by Br. Mbuna Kelly Glenn A., founder and developer.", "developer-contact": "Contact the developer on WhatsApp", copyright: "All rights reserved."
+      };
+      function register(key, element) { if (element) translatable.push({ key: key, element: element, french: element.innerHTML }); }
+      register("skip", document.querySelector(".skip-link"));
+      var navLinks = document.querySelectorAll(".nav a");
+      register("nav-features", navLinks[0]); register("nav-install", navLinks[1]); register("nav-download", navLinks[2]); register("nav-location", navLinks[3]);
+      register("eyebrow", document.querySelector(".eyebrow")); register("lead", document.querySelector(".lead"));
+      register("download", document.querySelector(".hero .btn span")); register("apk-meta", document.querySelector(".btn-meta"));
+      var notices = document.querySelectorAll("[data-apk-notice]"); for (var n = 0; n < notices.length; n++) register("apk-notice", notices[n]);
+      var verse = document.querySelector(".verse"); var quote = verse.firstChild;
+      if (quote && quote.nodeType === 3) { var quoteSpan = document.createElement("span"); quoteSpan.innerHTML = quote.textContent.trim(); verse.replaceChild(quoteSpan, quote); register("verse", quoteSpan); }
+      register("verse-cite", verse.querySelector("cite"));
+      register("features-title", document.querySelector("#titre-fonctionnalites")); register("features-intro", document.querySelector("#fonctionnalites .section-head p"));
+      var featureTitles = document.querySelectorAll(".feature h3"); var featureTexts = document.querySelectorAll(".feature p");
+      var featureTitleKeys = ["feature-collection-title", "feature-search-title", "feature-offline-title", "feature-worship-title", "feature-favorites-title", "feature-share-title"];
+      var featureTextKeys = ["feature-collection", "feature-search", "feature-offline", "feature-worship", "feature-favorites", "feature-share"];
+      for (var f = 0; f < featureTitles.length; f++) { register(featureTitleKeys[f], featureTitles[f]); register(featureTextKeys[f], featureTexts[f]); }
+      register("install-title", document.querySelector("#titre-installation")); register("install-intro", document.querySelector("#installation .section-head p"));
+      var stepTitles = document.querySelectorAll(".steps h3"); var stepTexts = document.querySelectorAll(".steps p");
+      var stepTitleKeys = ["step-download-title", "step-open-title", "step-authorize-title", "step-install-title"];
+      var stepTextKeys = ["step-download", "step-open", "step-authorize", "step-install"];
+      for (var s = 0; s < stepTitles.length; s++) { register(stepTitleKeys[s], stepTitles[s]); register(stepTextKeys[s], stepTexts[s]); }
+      var installCard = document.querySelector(".install-card");
+      register("install-note-title", installCard.querySelector("h3")); register("install-note", installCard.querySelector("p"));
+      register("install-privacy", installCard.querySelectorAll("p")[1]); register("download", installCard.querySelector(".btn span"));
+      register("location-title", document.querySelector("#titre-assemblee")); register("location-intro", document.querySelector("#assemblee .section-head p"));
+      var locationCard = document.querySelector(".location-card"); var locationParagraphs = locationCard.querySelectorAll("p");
+      register("church-name", locationCard.querySelector("h3")); register("location-details", locationParagraphs[0]); register("phone-label", locationCard.querySelector("strong")); register("location-hours", locationParagraphs[2]);
+      var locationLinks = locationCard.querySelectorAll(".location-actions a"); register("directions", locationLinks[0]); register("call", locationLinks[1]);
+      register("developer-credit", document.querySelector(".site-footer p")); register("developer-contact", document.querySelector(".site-footer a")); register("copyright", document.querySelector(".copyright [data-i18n]"));
+      var language = "fr";
+      function setLanguage(nextLanguage) {
+        language = nextLanguage;
+        for (var t = 0; t < translatable.length; t++) { var item = translatable[t]; item.element.innerHTML = language === "fr" ? item.french : english[item.key]; }
+        document.documentElement.lang = language;
+        document.title = language === "fr" ? "Chants de Victoire Historique – Cantiques chrétiens à Yaoundé" : "Chants de Victoire Historique – Christian hymns in Yaoundé";
+        var description = language === "fr" ? "Découvrez Chant de Victoire, son recueil de 457 cantiques chrétiens et le Ministère Jésus-Christ Mon Premier Amour à Akak I, Yaoundé." : "Discover Chants de Victoire Historique, its collection of 457 Christian hymns, and the Ministère Jésus-Christ Mon Premier Amour church in Akak I, Yaoundé.";
+        document.querySelector('meta[name="description"]').content = description; document.querySelector('meta[property="og:description"]').content = description;
+        document.querySelector('meta[property="og:title"]').content = document.title; document.querySelector('meta[property="og:locale"]').content = language === "fr" ? "fr_FR" : "en_US";
+        document.querySelector(".nav").setAttribute("aria-label", language === "fr" ? "Navigation principale" : "Main navigation");
+        languageButton.textContent = language === "fr" ? "English" : "Français"; languageButton.setAttribute("aria-label", language === "fr" ? "Switch to English" : "Passer en français");
+        document.querySelector(".map-frame").title = language === "fr" ? "Carte Google Maps du Ministère Jésus-Christ Mon Premier Amour à Akak I, Yaoundé" : "Google Maps for Ministère Jésus-Christ Mon Premier Amour in Akak I, Yaoundé";
+      }
+      languageButton.addEventListener("click", function () { setLanguage(language === "fr" ? "en" : "fr"); });
+    })();
+  </script>
+</body>
+</html>
